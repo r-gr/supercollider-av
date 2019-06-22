@@ -22,3 +22,6 @@
 [submodule "external_libraries/portaudio"]
 	path = external_libraries/portaudio/portaudio_submodule
 	url = https://github.com/PortAudio/portaudio.git
+[submodule "server/scvid"]
+	path = server/scvid
+	url = https://github.com/r-gr/video-server.git
