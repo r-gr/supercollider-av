@@ -114,6 +114,11 @@ struct World {
     BelaScope* mBelaScope;
     uint32 mBelaMaxScopeChannels;
 #endif // SC_BELA
+
+    // ZeroMQ context and sockets
+    void *mZMQCtx;
+    void *mCmdMsgSock;
+    void *mDataMsgSock;
 };
 
 inline SndBuf* World_GetBuf(struct World* inWorld, uint32 index) {

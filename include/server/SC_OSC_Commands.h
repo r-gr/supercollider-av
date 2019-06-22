@@ -119,5 +119,14 @@ enum {
 
     cmd_b_setSampleRate = 66,
 
-    NUMBER_OF_COMMANDS = 67
+    // video server only
+    cmd_gl_newWindow = 67,
+    cmd_gl_freeWindow = 68,
+    cmd_gl_v_new = 69,
+    cmd_gl_v_read = 70,
+    cmd_gl_v_free = 71,
+    cmd_gl_i_new = 72,
+    cmd_gl_i_free = 73,
+
+    NUMBER_OF_COMMANDS = 74 // 67 for non-video server
 };

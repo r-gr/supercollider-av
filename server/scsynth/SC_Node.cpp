@@ -18,6 +18,9 @@
     Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301  USA
 */
 
+/* ADDITIONAL INCLUDES FOR VIDEO SERVER MODIFICATIONS */
+#include "SC_Video.h"             // for video_free_node
+/* END ADDITIONAL INCLUDES */
 
 #include "SC_Group.h"
 #include "SC_SynthDef.h"
@@ -131,8 +134,13 @@ void Node_Delete(Node* inNode) {
         return; // failed
     if (inNode->mIsGroup)
         Group_Dtor((Group*)inNode);
-    else
+    else {
+        /* CUSTOM GRAPH FREEING CODE FOR THE VIDEO SERVER */
+        video_free_node(inNode->mWorld, inNode->mID);
+        /* END ADDED CODE */
+
         Graph_Dtor((Graph*)inNode);
+    }
 }
 
 // add a node after another one

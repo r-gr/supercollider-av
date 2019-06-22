@@ -51,6 +51,8 @@ struct Unit {
 
     UnitCalcFunc mCalcFunc;
     int mBufLength;
+
+    uint32 mUnitIndex; // added for scsynth-video to make units aware of their position in the graph
 };
 
 typedef struct Unit Unit;

@@ -54,6 +54,10 @@
 #    include <unistd.h> // for _POSIX_MEMLOCK
 #endif
 
+/* ADDITIONAL INCLUDES FOR VIDEO SERVER MODIFICATIONS */
+#include <zmq.h>                  // for zmq_ctx_new, zmq_socket, zmq_bind, ...
+/* END ADDITIONAL INCLUDES */
+
 #include "malloc_aligned.hpp"
 
 #include <boost/predef/hardware.h>
@@ -464,6 +468,31 @@ World* World_New(WorldOptions* inOptions) {
             SC::Apple::disableAppNap();
 #endif
 
+            void *ctx = zmq_ctx_new();
+            if (!ctx) {
+                scprintf("could not create ZeroMQ context.\n");
+                return nullptr;
+            }
+
+            world->mZMQCtx = ctx;
+            world->mCmdMsgSock = zmq_socket(ctx, ZMQ_PUSH);
+            world->mDataMsgSock = zmq_socket(ctx, ZMQ_PUB);
+            if (!world->mCmdMsgSock || !world->mDataMsgSock) {
+                scprintf("could not create ZeroMQ sockets.\n");
+                return nullptr;
+            }
+
+            int rc;
+            rc = zmq_bind(world->mCmdMsgSock, "ipc://@sc-video_cmd-msgs");
+            if (rc != 0) {
+                scprintf("could not bind to ZeroMQ command message socket.\n");
+                return nullptr;
+            }
+            rc = zmq_bind(world->mDataMsgSock, "ipc://@sc-video_data-msgs");
+            if (rc != 0) {
+                scprintf("could not bind to ZeroMQ data message socket.\n");
+                return nullptr;
+            }
 
         } else {
             hw->mAudioDriver = nullptr;
@@ -937,6 +966,12 @@ void World_Cleanup(World* world, bool unload_plugins) {
 
     if (hw && world->mRealTime)
         hw->mAudioDriver->Stop();
+
+    if (world->mRealTime) {
+        zmq_close(world->mCmdMsgSock);
+        zmq_close(world->mDataMsgSock);
+        zmq_ctx_term(world->mZMQCtx);
+    }
 
     world->mRunning = false;
 
