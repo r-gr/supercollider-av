@@ -37,6 +37,11 @@
 #        define GLOB_TILDE 0
 #    endif
 
+// workaround for musl not yet supporting GLOB_TILDE
+#ifndef GLOB_TILDE
+#    define GLOB_TILDE 0
+#endif
+
 using Path = SC_Filesystem::Path;
 using DirName = SC_Filesystem::DirName;
 using DirMap = SC_Filesystem::DirMap;
