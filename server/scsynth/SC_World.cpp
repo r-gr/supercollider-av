@@ -475,9 +475,10 @@ World* World_New(WorldOptions* inOptions) {
             }
 
             world->mZMQCtx = ctx;
-            world->mCmdMsgSock = zmq_socket(ctx, ZMQ_PUSH);
+            world->mCmdMsgSock  = zmq_socket(ctx, ZMQ_PUSH);
             world->mDataMsgSock = zmq_socket(ctx, ZMQ_PUB);
-            if (!world->mCmdMsgSock || !world->mDataMsgSock) {
+            world->mRespSock    = zmq_socket(ctx, ZMQ_PULL);
+            if (!world->mCmdMsgSock || !world->mDataMsgSock || !world->mRespSock) {
                 scprintf("could not create ZeroMQ sockets.\n");
                 return nullptr;
             }
@@ -493,7 +494,11 @@ World* World_New(WorldOptions* inOptions) {
                 scprintf("could not bind to ZeroMQ data message socket.\n");
                 return nullptr;
             }
-
+            rc = zmq_connect(world->mRespSock, "ipc://@scvid_responses");
+            if (rc != 0) {
+                scprintf("could not connect to ZeroMQ response socket.\n");
+                return 0;
+            }
         } else {
             hw->mAudioDriver = nullptr;
         }
@@ -970,6 +975,7 @@ void World_Cleanup(World* world, bool unload_plugins) {
     if (world->mRealTime) {
         zmq_close(world->mCmdMsgSock);
         zmq_close(world->mDataMsgSock);
+        zmq_close(world->mRespSock);
         zmq_ctx_term(world->mZMQCtx);
     }
 
