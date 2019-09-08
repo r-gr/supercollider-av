@@ -127,6 +127,8 @@ enum {
     cmd_gl_v_free = 71,
     cmd_gl_i_new = 72,
     cmd_gl_i_free = 73,
+    cmd_gl_delBuf_new = 74,
+    cmd_gl_delBuf_free = 75,
 
-    NUMBER_OF_COMMANDS = 74 // 67 for non-video server
+    NUMBER_OF_COMMANDS = 76 // 67 for non-video server
 };
