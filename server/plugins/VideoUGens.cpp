@@ -33,7 +33,7 @@
 // by this factor i.e. send a message every nth control rate sample.
 #define CONTROL_RATE_DIVISOR 8
 // The rateDivideCounter has a uint type (> 8 bits) so will wrap around at the
-// maxium value. This behaves particularly nicely for a control rate divisor
+// maximum value. This behaves particularly nicely for a control rate divisor
 // which is a power of 2 because the maximum value of the uint will be a
 // multiple of the divisor so the rate is divided evenly when wraparound occurs.
 #define SHOULD_SEND (unit->rateDivideCounter++ % CONTROL_RATE_DIVISOR) == 0

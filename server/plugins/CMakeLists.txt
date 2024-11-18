@@ -223,6 +223,18 @@ if(NOT NO_X11)
 endif()
 
 foreach(plugin ${plugins})
+	if(APPLE)
+		include_directories("/opt/homebrew/include")
+		find_library (
+			ZEROMQ_LIB
+			NAMES lzmq zmq zeromq # what to look for
+			# HINTS "/opt/homebrew/opt/zeromq" # where to look
+			# NO_DEFAULT_PATH # do not search system default paths
+		)
+		# check if we found the library
+		message(STATUS "ZEROMQ_LIB: [${ZEROMQ_LIB}]")
+		target_link_libraries(${plugin} ${ZEROMQ_LIB})
+	endif()
 	if(WIN32)
 		target_link_libraries(${plugin} wsock32 ws2_32)
 	endif()

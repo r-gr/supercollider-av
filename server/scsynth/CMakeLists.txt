@@ -210,7 +210,19 @@ if(CMAKE_SYSTEM_NAME MATCHES "Linux")
 	target_link_libraries(libscsynth rt)
 endif()
 
-target_link_libraries(libscsynth -lzmq)
+if(APPLE)
+	find_library (
+		ZEROMQ_LIB
+		NAMES lzmq zmq zeromq # what to look for
+		# HINTS "/opt/homebrew/opt/zeromq" # where to look
+		# NO_DEFAULT_PATH # do not search system default paths
+	)
+	# check if we found the library
+	message(STATUS "ZEROMQ_LIB: [${ZEROMQ_LIB}]")
+	target_link_libraries(libscsynth ${ZEROMQ_LIB})
+else()
+	target_link_libraries(libscsynth lzmq)
+endif()
 
 add_executable(scsynth scsynth_main.cpp)
 target_link_libraries(scsynth libscsynth)
