@@ -19,7 +19,7 @@
 */
 
 /* ADDITIONAL INCLUDES FOR VIDEO SERVER MODIFICATIONS */
-#include "SC_Video.h"             // for create_gl_image, create_gl_video, ...
+#include "SC_Video.h" // for create_gl_image, create_gl_video, ...
 /* END ADDITIONAL INCLUDES */
 
 #include "SC_Lib.h"
@@ -1898,117 +1898,107 @@ SCErr meth_error(World* inWorld, int inSize, char* inData, ReplyAddress* /*inRep
 }
 
 
+SCErr meth_gl_newWindow(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_newWindow(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 windowID = msg.geti();
+    int32 width = msg.geti();
+    int32 height = msg.geti();
 
-SCErr meth_gl_newWindow(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_newWindow(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 windowID = msg.geti();
-	int32 width = msg.geti();
-	int32 height = msg.geti();
+    create_gl_window(inWorld, windowID, width, height);
 
-	create_gl_window(inWorld, windowID, width, height);
-
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_freeWindow(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_freeWindow(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 windowID = msg.geti();
+SCErr meth_gl_freeWindow(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_freeWindow(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 windowID = msg.geti();
 
-	free_gl_window(inWorld, windowID);
+    free_gl_window(inWorld, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_v_new(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_v_new(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 videoID = msg.geti();
-	const char* videoPath = msg.gets();
-	int32 windowID = msg.geti();
+SCErr meth_gl_v_new(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_v_new(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 videoID = msg.geti();
+    const char* videoPath = msg.gets();
+    int32 windowID = msg.geti();
 
-	create_gl_video(inWorld, videoID, videoPath, windowID);
+    create_gl_video(inWorld, videoID, videoPath, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_v_read(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_v_read(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 videoID = msg.geti();
-	const char* videoPath = msg.gets();
-	int32 windowID = msg.geti();
+SCErr meth_gl_v_read(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_v_read(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 videoID = msg.geti();
+    const char* videoPath = msg.gets();
+    int32 windowID = msg.geti();
 
-	create_gl_read_video(inWorld, videoID, videoPath, windowID);
+    create_gl_read_video(inWorld, videoID, videoPath, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_v_free(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_v_free(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 videoID = msg.geti();
-	int32 windowID = msg.geti();
+SCErr meth_gl_v_free(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_v_free(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 videoID = msg.geti();
+    int32 windowID = msg.geti();
 
-	free_gl_video(inWorld, videoID, windowID);
+    free_gl_video(inWorld, videoID, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_i_new(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_i_new(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 imageID = msg.geti();
-	const char* imagePath = msg.gets();
-	int32 windowID = msg.geti();
+SCErr meth_gl_i_new(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_i_new(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 imageID = msg.geti();
+    const char* imagePath = msg.gets();
+    int32 windowID = msg.geti();
 
-	create_gl_image(inWorld, imageID, imagePath, windowID);
+    create_gl_image(inWorld, imageID, imagePath, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_i_free(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_i_free(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 imageID = msg.geti();
-	int32 windowID = msg.geti();
+SCErr meth_gl_i_free(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_i_free(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 imageID = msg.geti();
+    int32 windowID = msg.geti();
 
-	free_gl_image(inWorld, imageID, windowID);
+    free_gl_image(inWorld, imageID, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_delBuf_new(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_delBuf_new(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 bufID = msg.geti();
-	int32 bufLen = msg.geti();
-	int32 windowID = msg.geti();
+SCErr meth_gl_delBuf_new(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_delBuf_new(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 bufID = msg.geti();
+    int32 bufLen = msg.geti();
+    int32 windowID = msg.geti();
 
-	create_gl_delBuf(inWorld, bufID, bufLen, windowID);
+    create_gl_delBuf(inWorld, bufID, bufLen, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
-SCErr meth_gl_delBuf_free(World *inWorld, int inSize, char *inData, ReplyAddress *inReply);
-SCErr meth_gl_delBuf_free(World *inWorld, int inSize, char *inData, ReplyAddress *inReply)
-{
-	sc_msg_iter msg(inSize, inData);
-	int32 bufID = msg.geti();
-	int32 windowID = msg.geti();
+SCErr meth_gl_delBuf_free(World* inWorld, int inSize, char* inData, ReplyAddress* inReply);
+SCErr meth_gl_delBuf_free(World* inWorld, int inSize, char* inData, ReplyAddress* inReply) {
+    sc_msg_iter msg(inSize, inData);
+    int32 bufID = msg.geti();
+    int32 windowID = msg.geti();
 
-	free_gl_delBuf(inWorld, bufID, windowID);
+    free_gl_delBuf(inWorld, bufID, windowID);
 
-	return kSCErr_None;
+    return kSCErr_None;
 }
 
 #define NEW_COMMAND(name) NewCommand(#name, cmd_##name, meth_##name)

@@ -19,7 +19,7 @@
 */
 
 /* ADDITIONAL INCLUDES FOR VIDEO SERVER MODIFICATIONS */
-#include "SC_Video.h"             // for video_free_node
+#include "SC_Video.h" // for video_free_node
 /* END ADDITIONAL INCLUDES */
 
 #include "SC_Group.h"

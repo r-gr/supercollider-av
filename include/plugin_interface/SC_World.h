@@ -116,10 +116,10 @@ struct World {
 #endif // SC_BELA
 
     // ZeroMQ context and sockets
-    void *mZMQCtx;
-    void *mCmdMsgSock;
-    void *mDataMsgSock;
-    void *mRespSock;
+    void* mZMQCtx;
+    void* mCmdMsgSock;
+    void* mDataMsgSock;
+    void* mRespSock;
 };
 
 inline SndBuf* World_GetBuf(struct World* inWorld, uint32 index) {

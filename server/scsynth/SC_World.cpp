@@ -55,7 +55,7 @@
 #endif
 
 /* ADDITIONAL INCLUDES FOR VIDEO SERVER MODIFICATIONS */
-#include <zmq.h>                  // for zmq_ctx_new, zmq_socket, zmq_bind, ...
+#include <zmq.h> // for zmq_ctx_new, zmq_socket, zmq_bind, ...
 /* END ADDITIONAL INCLUDES */
 
 #include "malloc_aligned.hpp"
@@ -468,16 +468,16 @@ World* World_New(WorldOptions* inOptions) {
             SC::Apple::disableAppNap();
 #endif
 
-            void *ctx = zmq_ctx_new();
+            void* ctx = zmq_ctx_new();
             if (!ctx) {
                 scprintf("could not create ZeroMQ context.\n");
                 return nullptr;
             }
 
             world->mZMQCtx = ctx;
-            world->mCmdMsgSock  = zmq_socket(ctx, ZMQ_PUSH);
+            world->mCmdMsgSock = zmq_socket(ctx, ZMQ_PUSH);
             world->mDataMsgSock = zmq_socket(ctx, ZMQ_PUB);
-            world->mRespSock    = zmq_socket(ctx, ZMQ_PULL);
+            world->mRespSock = zmq_socket(ctx, ZMQ_PULL);
             if (!world->mCmdMsgSock || !world->mDataMsgSock || !world->mRespSock) {
                 scprintf("could not create ZeroMQ sockets.\n");
                 return nullptr;
